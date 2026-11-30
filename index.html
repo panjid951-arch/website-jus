@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f8f7ef">
   <meta name="description" content="Jus buah segar, dibuat setiap hari dari buah pilihan. Pesan jus favoritmu dengan mudah di Segar Sari.">
   <title>Segar Sari — Jus Buah, Mood Baik</title>
+  <link rel="preload" as="image" href="assets/hero.jpg">
   <style>
     :root {
       color-scheme: light;
@@ -61,12 +62,14 @@
     .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 27px; color: #62705f; font-size: .78rem; font-weight: 650; }
     .hero-art { position: relative; min-height: 350px; }
     .hero-circle { position: absolute; top: 50%; left: 52%; width: min(340px, 85%); aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgb(47 112 72 / 15%); border-radius: 50%; background: #d9e8bc; box-shadow: inset 0 0 0 23px rgb(255 255 255 / 22%), inset 0 0 0 50px rgb(255 255 255 / 20%); }
-    .hero-juice { position: absolute; top: 50%; left: 52%; display: grid; width: 210px; height: 285px; place-items: center; transform: translate(-50%, -45%) rotate(-7deg); border: 9px solid rgb(255 255 255 / 57%); border-top-width: 17px; border-radius: 32px 32px 48px 48px; background: linear-gradient(160deg, #f8a94e 0%, #ef7040 52%, #dc4f3d 100%); box-shadow: 0 30px 45px rgb(80 71 38 / 22%); font-size: 5rem; }
-    .hero-juice::before { position: absolute; top: -75px; right: 45px; width: 16px; height: 120px; transform: rotate(12deg); border-radius: 15px; background: #fdfcf3; content: ""; }
+    .hero-juice { position: absolute; top: 50%; left: 52%; width: 210px; height: 285px; overflow: hidden; transform: translate(-50%, -45%) rotate(-7deg); border: 9px solid rgb(255 255 255 / 57%); border-radius: 32px 32px 48px 48px; background: #eee; box-shadow: 0 30px 45px rgb(80 71 38 / 22%); }
+    .hero-juice img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-juice::before { position: absolute; z-index: 2; top: -75px; right: 45px; width: 16px; height: 120px; transform: rotate(12deg); border-radius: 15px; background: #fdfcf3; content: ""; }
     .fruit { position: absolute; display: grid; width: 66px; height: 66px; place-items: center; border-radius: 50%; background: #f9b557; box-shadow: 0 12px 25px rgb(84 74 40 / 15%); font-size: 2rem; }
     .fruit-one { top: 19%; left: 9%; }
     .fruit-two { right: 6%; bottom: 18%; width: 76px; height: 76px; background: #eaa1a0; }
     .fruit-three { top: 16%; right: 11%; width: 47px; height: 47px; background: #bad17b; font-size: 1.5rem; }
+    .fruit img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
     .floating-tag { position: absolute; right: 3%; top: 36%; padding: 12px 15px; border-radius: 15px; background: var(--white); box-shadow: var(--shadow); font-size: .72rem; font-weight: 750; transform: rotate(5deg); }
 
     .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; padding: 0 0 24px; color: #687365; font-size: .8rem; font-weight: 650; }
@@ -74,6 +77,10 @@
     .trust-row b { color: var(--green); font-size: 1rem; }
     .menu-section { background: var(--white); }
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 0 30px; }
+    .menu-toolbar { display: flex; max-width: 760px; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 20px; }
+    .menu-search { width: min(330px, 100%); height: 42px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; outline: none; background: white; color: var(--ink); font-size: .78rem; }
+    .menu-search:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(47 112 72 / 10%); }
+    .search-count { min-width: 90px; color: var(--muted); font-size: .72rem; font-weight: 700; }
     .filter-chip { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: white; color: #657166; cursor: pointer; font-size: .78rem; font-weight: 700; }
     .filter-chip[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
     .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -81,6 +88,8 @@
     .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .product-art { position: relative; display: grid; height: 180px; place-items: center; overflow: hidden; background: var(--product-bg, #f5e9d4); font-size: 5rem; }
     .product-art::before, .product-art::after { position: absolute; width: 120px; height: 120px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 50%; content: ""; }
+    .product-art img { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .product-card:hover .product-art img { transform: scale(1.06); }
     .product-art::before { top: -55px; left: -30px; }
     .product-art::after { right: -40px; bottom: -65px; width: 155px; height: 155px; }
     .product-label { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 6px 9px; border-radius: 999px; background: white; color: var(--green); font-size: .63rem; font-weight: 800; }
@@ -99,6 +108,7 @@
     .story-visual { position: relative; display: grid; min-height: 385px; place-items: center; overflow: hidden; border-radius: 28px; background: #f0dfc7; }
     .story-visual::before { position: absolute; width: 260px; height: 260px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; box-shadow: 0 0 0 30px rgb(255 255 255 / 18%), 0 0 0 60px rgb(255 255 255 / 15%); content: ""; }
     .story-visual span { z-index: 1; font-size: 8rem; filter: drop-shadow(0 16px 10px rgb(82 61 34 / 14%)); }
+    .story-visual img { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .story-badge { position: absolute; right: 8%; bottom: 9%; padding: 14px 18px; border-radius: 14px; background: var(--white); box-shadow: var(--shadow); font-size: .75rem; font-weight: 750; }
     .story-copy h2 { margin: 10px 0 17px; font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: -.06em; line-height: 1.05; }
     .story-copy > p { color: var(--muted); line-height: 1.8; }
@@ -154,6 +164,7 @@
     .empty-cart span { margin-bottom: 12px; font-size: 2.4rem; }
     .cart-item { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
     .cart-item-art { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 14px; background: var(--product-bg, #f5e9d4); font-size: 1.8rem; }
+    .cart-item-art img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
     .cart-item strong { display: block; font-size: .83rem; }
     .cart-item small { color: var(--muted); font-size: .72rem; }
     .quantity { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
@@ -166,6 +177,23 @@
     .cart-hint { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: .68rem; line-height: 1.5; }
     .toast { position: fixed; z-index: 15; bottom: 28px; left: 50%; padding: 12px 18px; transform: translate(-50%, 20px); border-radius: 999px; background: var(--ink); color: white; opacity: 0; pointer-events: none; font-size: .8rem; font-weight: 700; transition: .2s; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .product-card { animation: card-in .42s both; }
+    .hero-copy { animation: hero-copy-in .75s cubic-bezier(.2,.75,.25,1) both; }
+    .hero-art { animation: hero-art-in .9s .12s cubic-bezier(.2,.75,.25,1) both; }
+    .hero-juice { animation: juice-float 3.8s 1s ease-in-out infinite; }
+    .fruit-one { animation: fruit-float 4.2s ease-in-out infinite; }
+    .fruit-two { animation: fruit-float 4.8s .5s ease-in-out infinite reverse; }
+    .fruit-three { animation: fruit-float 3.6s .8s ease-in-out infinite; }
+    .button, .add-button, .cart-button, .filter-chip, .faq-question { transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+    .add-button:active, .button:active, .cart-button:active { transform: scale(.94); }
+    .no-results { grid-column: 1 / -1; padding: 60px 20px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); text-align: center; }
+    @keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes hero-copy-in { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes hero-art-in { from { opacity: 0; transform: translateX(25px) scale(.96); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes juice-float { 0%, 100% { transform: translate(-50%, -45%) rotate(-7deg); } 50% { transform: translate(-50%, -48%) rotate(-4deg); } }
+    @keyframes fruit-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(5deg); } }
 
     @media (max-width: 900px) {
       .hero-card { padding-inline: 6%; }
@@ -185,6 +213,9 @@
       .nav-links a:last-child { border: 0; }
       .nav-actions .button { display: none; }
       .menu-toggle { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; cursor: pointer; font-size: 1.2rem; }
+      .menu-toolbar { align-items: stretch; flex-direction: column; }
+      .menu-search { width: 100%; }
+      .search-count { text-align: center; }
       .hero { padding: 26px 0 47px; }
       .hero-card { min-height: initial; grid-template-columns: 1fr; padding: 37px 25px 20px; border-radius: 22px; }
       .hero-copy h1 { max-width: 400px; font-size: clamp(3rem, 13vw, 4.1rem); }
@@ -216,6 +247,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .hero-juice, .fruit, .product-card { animation: none !important; }
     }
   </style>
 </head>
@@ -247,8 +279,11 @@
             <div class="hero-note"><span aria-hidden="true">✦</span> Dibuat segar setelah kamu memesan</div>
           </div>
           <div class="hero-art" aria-hidden="true">
-            <div class="hero-circle"></div><div class="hero-juice">🍊</div>
-            <div class="fruit fruit-one">🍋</div><div class="fruit fruit-two">🍑</div><div class="fruit fruit-three">🍃</div>
+            <div class="hero-circle"></div>
+            <div class="hero-juice"><img src="assets/hero.jpg" alt="Jus mangga segar" width="210" height="285" fetchpriority="high" decoding="async"></div>
+            <div class="fruit fruit-one"><img src="assets/jeruk.jpg" alt="" width="66" height="66" decoding="async"></div>
+            <div class="fruit fruit-two"><img src="assets/mangga.jpg" alt="" width="76" height="76" decoding="async"></div>
+            <div class="fruit fruit-three"><img src="assets/nanas.jpg" alt="" width="47" height="47" decoding="async"></div>
             <div class="floating-tag">100% buah pilihan</div>
           </div>
         </div>
@@ -268,13 +303,17 @@
           <button class="filter-chip" type="button" data-filter="segar" aria-pressed="false">Segar & ringan</button>
           <button class="filter-chip" type="button" data-filter="energi" aria-pressed="false">Tambah energi</button>
         </div>
+        <div class="menu-toolbar">
+          <input class="menu-search" id="menu-search" type="search" placeholder="Cari jus favoritmu..." aria-label="Cari menu jus">
+          <span class="search-count" id="search-count"></span>
+        </div>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
       </div>
     </section>
 
     <section class="section" id="tentang">
       <div class="wrap story-grid">
-        <div class="story-visual" aria-hidden="true"><span>🍍🍊</span><div class="story-badge">Dari kebun ke gelas 🌿</div></div>
+        <div class="story-visual" aria-hidden="true"><img src="assets/mangga.jpg" alt=""><div class="story-badge">Dari kebun ke gelas 🌿</div></div>
         <div class="story-copy">
           <span class="eyebrow">Cerita Segar Sari</span>
           <h2>Yang baik untukmu, sesederhana buah.</h2>
@@ -343,27 +382,61 @@
   <script>
     const WHATSAPP_NUMBER = "6281188827003";
     const products = [
-      { id: "jeruk", name: "Jeruk Ceria", description: "Jeruk manis yang segar, cocok kapan saja.", price: 18000, emoji: "🍊", category: ["favorit", "segar"], tag: "Paling laris", bg: "#fff0d9", rating: "4.9" },
-      { id: "mangga", name: "Mangga Tropis", description: "Mangga matang dengan rasa manis alami.", price: 22000, emoji: "🥭", category: ["favorit", "energi"], tag: "Favorit", bg: "#ffedc5", rating: "4.9" },
-      { id: "semangka", name: "Semangka Dingin", description: "Ringan dan menyegarkan di hari yang terik.", price: 18000, emoji: "🍉", category: ["segar"], tag: "Segar", bg: "#fce0d9", rating: "4.8" },
-      { id: "alpukat", name: "Alpukat Lembut", description: "Alpukat creamy untuk teman istirahatmu.", price: 24000, emoji: "🥑", category: ["energi"], tag: "Creamy", bg: "#e5eed8", rating: "4.8" },
-      { id: "nanas", name: "Nanas Cerah", description: "Manis-asam tropis yang bikin melek.", price: 19000, emoji: "🍍", category: ["segar", "energi"], tag: "Tropis", bg: "#fff0c8", rating: "4.7" },
-      { id: "stroberi", name: "Stroberi Merona", description: "Stroberi segar dengan warna dan rasa ceria.", price: 23000, emoji: "🍓", category: ["favorit", "segar"], tag: "Favorit", bg: "#fbe0e2", rating: "4.9" },
-      { id: "wortel", name: "Wortel Sehat", description: "Perpaduan wortel dan jeruk yang seimbang.", price: 20000, emoji: "🥕", category: ["energi"], tag: "Pilihan sehat", bg: "#ffe7d4", rating: "4.7" },
-      { id: "jambu", name: "Jambu Merah", description: "Jambu merah lembut, nikmat dan mengenyangkan.", price: 20000, emoji: "🍐", category: ["favorit"], tag: "Lembut", bg: "#f5e3db", rating: "4.8" }
+      { id: "jeruk", name: "Jeruk Ceria", description: "Jeruk manis yang segar, cocok kapan saja.", price: 18000, image: "assets/jeruk.jpg", category: ["favorit", "segar"], tag: "Paling laris", bg: "#fff0d9", rating: "4.9" },
+      { id: "mangga", name: "Mangga Tropis", description: "Mangga matang dengan rasa manis alami.", price: 22000, image: "assets/mangga.jpg", category: ["favorit", "energi"], tag: "Favorit", bg: "#ffedc5", rating: "4.9" },
+      { id: "semangka", name: "Semangka Dingin", description: "Ringan dan menyegarkan di hari yang terik.", price: 18000, image: "assets/semangka.jpg", category: ["segar"], tag: "Segar", bg: "#fce0d9", rating: "4.8" },
+      { id: "alpukat", name: "Alpukat Lembut", description: "Alpukat creamy untuk teman istirahatmu.", price: 24000, image: "assets/alpukat.jpg", category: ["energi"], tag: "Creamy", bg: "#e5eed8", rating: "4.8" },
+      { id: "nanas", name: "Nanas Cerah", description: "Manis-asam tropis yang bikin melek.", price: 19000, image: "assets/nanas.jpg", category: ["segar", "energi"], tag: "Tropis", bg: "#fff0c8", rating: "4.7" },
+      { id: "stroberi", name: "Stroberi Merona", description: "Stroberi segar dengan warna dan rasa ceria.", price: 23000, image: "assets/stroberi.jpg", category: ["favorit", "segar"], tag: "Favorit", bg: "#fbe0e2", rating: "4.9" },
+      { id: "wortel", name: "Wortel Sehat", description: "Perpaduan wortel segar yang alami dan menyegarkan.", price: 20000, image: "assets/wortel.jpg", category: ["energi"], tag: "Pilihan sehat", bg: "#ffe7d4", rating: "4.7" },
+      { id: "jambu", name: "Jambu Merah", description: "Jambu merah lembut, nikmat dan mengenyangkan.", price: 20000, image: "assets/jambu.jpg", category: ["favorit"], tag: "Lembut", bg: "#f5e3db", rating: "4.8" }
     ];
     const money = value => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
     const cart = new Map();
     const grid = document.querySelector("#product-grid");
     const cartPanel = document.querySelector("#cart-panel");
     const overlay = document.querySelector("#cart-overlay");
+    let activeFilter = "semua";
+    let searchQuery = "";
     let toastTimer;
 
+    try {
+      const savedCart = JSON.parse(localStorage.getItem("segar-sari-cart") || "[]");
+      savedCart.forEach(([id, quantity]) => {
+        if (products.some(product => product.id === id) && Number.isInteger(quantity) && quantity > 0) {
+          cart.set(id, quantity);
+        }
+      });
+    } catch (_) {
+      try {
+        localStorage.removeItem("segar-sari-cart");
+      } catch (_) {}
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("segar-sari-cart", JSON.stringify([...cart.entries()]));
+      } catch (_) {
+        // Local storage may be unavailable in private or restricted browser modes.
+      }
+    }
+
     function renderProducts(filter = "semua") {
-      const visible = products.filter(product => filter === "semua" || product.category.includes(filter));
-      grid.innerHTML = visible.map(product => `
-        <article class="product-card">
-          <div class="product-art" style="--product-bg:${product.bg}"><span class="product-label">${product.tag}</span>${product.emoji}</div>
+      activeFilter = filter;
+      const visible = products.filter(product =>
+        (filter === "semua" || product.category.includes(filter)) &&
+        (!searchQuery || `${product.name} ${product.description}`.toLowerCase().includes(searchQuery))
+      );
+      document.querySelector("#search-count").textContent = visible.length
+        ? `${visible.length} menu ditemukan`
+        : "Tidak ada menu";
+      if (!visible.length) {
+        grid.innerHTML = '<div class="no-results">Jus yang dicari belum ditemukan.<br>Coba kata kunci atau kategori lain.</div>';
+        return;
+      }
+      grid.innerHTML = visible.map((product, index) => `
+        <article class="product-card" style="animation-delay:${Math.min(index * 55, 330)}ms">
+          <div class="product-art" style="--product-bg:${product.bg}"><img src="${product.image}" alt="${product.name}" width="700" height="700" loading="lazy" decoding="async"><span class="product-label">${product.tag}</span></div>
           <div class="product-info">
             <div class="product-title-row"><h3>${product.name}</h3><span class="rating">★ ${product.rating}</span></div>
             <p>${product.description}</p>
@@ -378,10 +451,11 @@
       const total = items.reduce((sum, [id, quantity]) => sum + products.find(product => product.id === id).price * quantity, 0);
       document.querySelector("#cart-count").textContent = totalItems;
       document.querySelector("#cart-total").textContent = money(total);
+      saveCart();
       document.querySelector("#cart-items").innerHTML = items.length ? items.map(([id, quantity]) => {
         const product = products.find(item => item.id === id);
         return `<div class="cart-item">
-          <div class="cart-item-art" style="--product-bg:${product.bg}">${product.emoji}</div>
+          <div class="cart-item-art" style="--product-bg:${product.bg}"><img src="${product.image}" alt="${product.name}"></div>
           <div><strong>${product.name}</strong><small>${money(product.price)} / gelas</small>
             <div class="quantity"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Kurangi ${product.name}">−</button><span>${quantity}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Tambah ${product.name}">+</button></div>
           </div><span class="cart-item-price">${money(product.price * quantity)}</span>
@@ -412,6 +486,11 @@
       if (!button) return;
       document.querySelectorAll(".filter-chip").forEach(chip => chip.setAttribute("aria-pressed", String(chip === button)));
       renderProducts(button.dataset.filter);
+    });
+
+    document.querySelector("#menu-search").addEventListener("input", event => {
+      searchQuery = event.currentTarget.value.trim().toLowerCase();
+      renderProducts(activeFilter);
     });
 
     grid.addEventListener("click", event => {
@@ -446,15 +525,15 @@
         return `• ${product.name} x${quantity} — ${money(product.price * quantity)}`;
       });
       const total = [...cart.entries()].reduce((sum, [id, quantity]) => sum + products.find(item => item.id === id).price * quantity, 0);
-      const message = `Halo Segar Sari, saya mau pesan:%0A${encodeURIComponent(lines.join("\n"))}%0A%0ATotal: ${encodeURIComponent(money(total))}%0AMohon info ongkir dan cara pembayarannya.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener,noreferrer");
+      const message = `Halo Segar Sari, saya mau pesan:\n${lines.join("\n")}\n\nTotal: ${money(total)}\nMohon info ongkir dan cara pembayarannya.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     });
 
     document.querySelector("#contact-form").addEventListener("submit", event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
-      const message = `Halo Segar Sari!%0ANama: ${encodeURIComponent(data.get("name"))}%0ANomor WhatsApp: ${encodeURIComponent(data.get("phone"))}%0APesan: ${encodeURIComponent(data.get("message"))}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener,noreferrer");
+      const message = `Halo Segar Sari!\nNama: ${data.get("name")}\nNomor WhatsApp: ${data.get("phone")}\nPesan: ${data.get("message")}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
       event.currentTarget.reset();
     });
 
@@ -478,6 +557,22 @@
     document.querySelector("#year").textContent = new Date().getFullYear();
     renderProducts();
     renderCart();
+
+    const revealTargets = document.querySelectorAll(".section-heading, .trust-row, .story-grid, .contact-card, .faq-list, .footer-main");
+    revealTargets.forEach(target => target.classList.add("reveal"));
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach(target => revealObserver.observe(target));
+    } else {
+      revealTargets.forEach(target => target.classList.add("visible"));
+    }
   </script>
 </body>
 </html>
