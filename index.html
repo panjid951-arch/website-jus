@@ -207,6 +207,19 @@
     .cart-item-price { align-self: start; padding-top: 5px; font-size: .78rem; font-weight: 800; }
     .cart-footer { padding-top: 16px; border-top: 1px solid var(--line); }
     .cart-total { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: .9rem; font-weight: 800; }
+    .payment-section { margin: 4px 0 14px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: #fafaf5; }
+    .payment-section legend { padding: 0 5px; color: #53614f; font-size: .72rem; font-weight: 800; }
+    .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .payment-option { position: relative; display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 11px; background: white; cursor: pointer; font-size: .72rem; font-weight: 750; }
+    .payment-option:has(input:checked) { border-color: var(--green); background: #eef4e5; }
+    .payment-option input { accent-color: var(--green); }
+    .ewallet-options { display: none; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 9px; }
+    .ewallet-options.visible { display: grid; }
+    .ewallet-options label { display: flex; align-items: center; gap: 7px; padding: 8px; border: 1px solid var(--line); border-radius: 9px; background: white; cursor: pointer; font-size: .68rem; font-weight: 750; }
+    .ewallet-options input { accent-color: var(--green); }
+    .receipt-preview { margin: 0 0 14px; padding: 12px 13px; border: 1px dashed #cfd5c5; border-radius: 12px; background: #fff; }
+    .receipt-preview strong { display: block; margin-bottom: 7px; font-size: .73rem; }
+    .receipt-preview div { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .68rem; line-height: 1.55; }
     .cart-footer .button { width: 100%; }
     .cart-hint { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: .68rem; line-height: 1.5; }
     .toast { position: fixed; z-index: 15; bottom: 28px; left: 50%; padding: 12px 18px; transform: translate(-50%, 20px); border-radius: 999px; background: var(--ink); color: white; opacity: 0; pointer-events: none; font-size: .8rem; font-weight: 700; transition: .2s; }
@@ -422,11 +435,11 @@
         <div class="location-copy">
           <span class="eyebrow">Datang & ambil pesanan</span>
           <h2>Pokat Kocok Pringsewu.</h2>
-          <p><strong>Alamat</strong><br>Jl. Jenderal Sudirman No. 88<br>Pringsewu Utara, Kab. Pringsewu<br>Lampung 35373</p>
-          <a class="button" href="https://www.google.com/maps/search/?api=1&query=Jl.+Jenderal+Sudirman+No.+88+Pringsewu+Utara+Lampung+35373" target="_blank" rel="noopener noreferrer">Buka Google Maps <span aria-hidden="true">↗</span></a>
+          <p><strong>Lokasi</strong><br>Buka titik lokasi resmi Pokat Kocok melalui Google Maps.</p>
+          <a class="button" href="https://maps.app.goo.gl/pGZxFkK3WiJ51cZr7" target="_blank" rel="noopener noreferrer">Buka Google Maps <span aria-hidden="true">↗</span></a>
         </div>
         <div class="location-map">
-          <iframe title="Peta Lokasi Pringsewu" loading="lazy" src="https://www.google.com/maps?q=Jl.+Jenderal+Sudirman+No.+88,+Pringsewu+Utara,+Kabupaten+Pringsewu,+Lampung+35373&output=embed"></iframe>
+          <iframe title="Peta Lokasi Pokat Kocok Pringsewu" loading="lazy" src="https://www.google.com/maps?q=-5.362511,104.981805&z=15&output=embed"></iframe>
         </div>
       </div>
     </section>
@@ -479,7 +492,29 @@
   <aside class="cart-panel" id="cart-panel" aria-label="Keranjang belanja" aria-hidden="true">
     <div class="cart-header"><h2>Keranjang kamu</h2><button class="close-button" type="button" aria-label="Tutup keranjang" data-close-cart>×</button></div>
     <div class="cart-items" id="cart-items"></div>
-    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total">Rp0</span></div><button class="button" id="checkout-button" type="button">Pesan via WhatsApp <span aria-hidden="true">→</span></button><p class="cart-hint">Ongkir dan konfirmasi pesanan dibantu oleh tim kami di WhatsApp.</p></div>
+    <div class="cart-footer">
+      <fieldset class="payment-section">
+        <legend>Pilih metode pembayaran</legend>
+        <div class="payment-options">
+          <label class="payment-option"><input type="radio" name="payment" value="Bayar di tempat (COD)" checked> Bayar di tempat</label>
+          <label class="payment-option"><input type="radio" name="payment" value="E-Wallet"> E-Wallet</label>
+        </div>
+        <div class="ewallet-options" id="ewallet-options" aria-label="Pilih e-wallet">
+          <label><input type="radio" name="ewallet" value="DANA"> DANA</label>
+          <label><input type="radio" name="ewallet" value="OVO"> OVO</label>
+          <label><input type="radio" name="ewallet" value="GoPay"> GoPay</label>
+          <label><input type="radio" name="ewallet" value="ShopeePay"> ShopeePay</label>
+        </div>
+      </fieldset>
+      <div class="receipt-preview" id="receipt-preview">
+        <strong>Struk Pembelian</strong>
+        <div><span>Jumlah item</span><span id="receipt-items">0 gelas</span></div>
+        <div><span>Pembayaran</span><span id="receipt-payment">Bayar di tempat</span></div>
+      </div>
+      <div class="cart-total"><span>Total</span><span id="cart-total">Rp0</span></div>
+      <button class="button" id="checkout-button" type="button">Pesan via WhatsApp <span aria-hidden="true">→</span></button>
+      <p class="cart-hint">Konfirmasi alamat, ongkir, dan bukti pembayaran dibantu melalui WhatsApp.</p>
+    </div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -555,6 +590,7 @@
       const total = items.reduce((sum, [id, quantity]) => sum + products.find(product => product.id === id).price * quantity, 0);
       document.querySelector("#cart-count").textContent = totalItems;
       document.querySelector("#cart-total").textContent = money(total);
+      document.querySelector("#receipt-items").textContent = `${totalItems} gelas`;
       saveCart();
       document.querySelector("#cart-items").innerHTML = items.length ? items.map(([id, quantity]) => {
         const product = products.find(item => item.id === id);
@@ -567,6 +603,17 @@
       }).join("") : '<div class="empty-cart"><span>🥤</span>Keranjangmu masih kosong.<br>Pilih jus favoritmu, yuk!</div>';
       document.querySelector("#checkout-button").disabled = items.length === 0;
       document.querySelector("#checkout-button").style.opacity = items.length ? "1" : ".55";
+    }
+
+    function updatePaymentPreview() {
+      const method = document.querySelector('input[name="payment"]:checked');
+      const ewallet = document.querySelector('input[name="ewallet"]:checked');
+      const ewalletOptions = document.querySelector("#ewallet-options");
+      const isEwallet = method && method.value === "E-Wallet";
+      ewalletOptions.classList.toggle("visible", Boolean(isEwallet));
+      document.querySelector("#receipt-payment").textContent = isEwallet
+        ? (ewallet ? `E-Wallet ${ewallet.value}` : "E-Wallet (pilih jenis)")
+        : "Bayar di tempat";
     }
 
     function showToast(message) {
@@ -617,6 +664,9 @@
 
     document.querySelectorAll("[data-open-cart]").forEach(button => button.addEventListener("click", () => setCartOpen(true)));
     document.querySelectorAll("[data-close-cart]").forEach(button => button.addEventListener("click", () => setCartOpen(false)));
+    document.querySelectorAll('input[name="payment"], input[name="ewallet"]').forEach(input => {
+      input.addEventListener("change", updatePaymentPreview);
+    });
     overlay.addEventListener("click", () => setCartOpen(false));
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") setCartOpen(false);
@@ -624,12 +674,21 @@
 
     document.querySelector("#checkout-button").addEventListener("click", () => {
       if (!cart.size) return;
+      const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+      const selectedEwallet = document.querySelector('input[name="ewallet"]:checked');
+      if (paymentMethod === "E-Wallet" && !selectedEwallet) {
+        showToast("Pilih jenis e-wallet terlebih dahulu");
+        return;
+      }
+      const paymentLabel = paymentMethod === "E-Wallet"
+        ? `E-Wallet (${selectedEwallet.value})`
+        : "Bayar di tempat (COD)";
       const lines = [...cart.entries()].map(([id, quantity]) => {
         const product = products.find(item => item.id === id);
         return `• ${product.name} x${quantity} — ${money(product.price * quantity)}`;
       });
       const total = [...cart.entries()].reduce((sum, [id, quantity]) => sum + products.find(item => item.id === id).price * quantity, 0);
-      const message = `Halo Pokat Kocok Pringsewu, saya mau pesan:\n${lines.join("\n")}\n\nTotal: ${money(total)}\nMohon info ongkir dan cara pembayarannya.`;
+      const message = `Halo Pokat Kocok Pringsewu,\n\nSTRUK PEMBELIAN\n${lines.join("\n")}\n\nJumlah item: ${[...cart.values()].reduce((sum, quantity) => sum + quantity, 0)} gelas\nTotal pesanan: ${money(total)}\nMetode pembayaran: ${paymentLabel}\n\nMohon konfirmasi ketersediaan, ongkir, dan metode bayar.`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     });
 
@@ -661,6 +720,7 @@
     document.querySelector("#year").textContent = new Date().getFullYear();
     renderProducts();
     renderCart();
+    updatePaymentPreview();
 
     const revealTargets = document.querySelectorAll(".section-heading, .trust-row, .stats-strip, .story-grid, .promo-grid, .steps-grid, .testimonials, .location-card, .contact-card, .faq-list, .footer-main");
     revealTargets.forEach(target => target.classList.add("reveal"));

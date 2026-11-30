@@ -4,7 +4,9 @@ Website katalog Pokat Kocok Pringsewu yang responsif dengan pemesanan melalui Wh
 
 Lokasi utama:
 
-`Jl. Jenderal Sudirman No. 88, Pringsewu Utara, Kabupaten Pringsewu, Lampung 35373`
+`https://maps.app.goo.gl/pGZxFkK3WiJ51cZr7`
+
+Checkout menyediakan pilihan bayar di tempat (COD) atau e-wallet DANA, OVO, GoPay, dan ShopeePay. Rincian struk pembelian dikirim melalui WhatsApp.
 
 ## Menjalankan
 
