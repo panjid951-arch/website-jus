@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7ef">
+  <meta name="description" content="Jus buah segar, dibuat setiap hari dari buah pilihan. Pesan jus favoritmu dengan mudah di Segar Sari.">
+  <title>Segar Sari — Jus Buah, Mood Baik</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20362b;
+      --muted: #6d786c;
+      --green: #2f7048;
+      --green-dark: #225638;
+      --lime: #d7ed9b;
+      --cream: #f8f7ef;
+      --white: #fffefa;
+      --line: #e9e9df;
+      --shadow: 0 20px 60px rgb(34 54 41 / 10%);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--green); font-size: .73rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .section { padding: 92px 0; }
+    .section-heading { max-width: 610px; margin: 0 auto 38px; text-align: center; }
+    .section-heading h2 { margin: 10px 0 12px; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.055em; line-height: 1.07; }
+    .section-heading p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .announcement { padding: 10px 16px; color: #fff; background: var(--green-dark); text-align: center; font-size: .78rem; font-weight: 650; letter-spacing: .02em; }
+    .announcement span { color: var(--lime); }
+    .nav { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid rgb(32 54 43 / 7%); background: rgb(248 247 239 / 92%); backdrop-filter: blur(14px); }
+    .nav-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.14rem; font-weight: 850; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--lime); font-size: 1.1rem; }
+    .nav-links { display: flex; align-items: center; gap: 31px; color: #526055; font-size: .86rem; font-weight: 650; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--green); color: white; cursor: pointer; font-size: .86rem; font-weight: 750; transition: background .2s, transform .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.light { background: white; color: var(--ink); box-shadow: 0 8px 26px rgb(34 54 41 / 9%); }
+    .cart-button { position: relative; display: grid; width: 45px; height: 45px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--white); cursor: pointer; font-size: 1.1rem; }
+    .cart-count { position: absolute; top: -4px; right: -3px; display: grid; min-width: 19px; height: 19px; place-items: center; padding: 0 4px; border: 2px solid var(--cream); border-radius: 20px; background: #e77948; color: white; font-size: .65rem; font-weight: 800; }
+    .menu-toggle { display: none; }
+
+    .hero { overflow: hidden; padding: 54px 0 76px; }
+    .hero-card { position: relative; display: grid; min-height: 490px; grid-template-columns: 1.03fr .97fr; align-items: center; overflow: hidden; padding: 64px 8%; border-radius: 30px; background: #e9efd9; }
+    .hero-copy { position: relative; z-index: 1; max-width: 490px; }
+    .hero-copy h1 { margin: 14px 0 18px; font-size: clamp(3rem, 6vw, 5.2rem); letter-spacing: -.075em; line-height: .98; }
+    .hero-copy h1 em { color: var(--green); font-style: normal; }
+    .hero-copy p { max-width: 405px; margin: 0; color: #5e6c60; font-size: 1.02rem; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 27px; }
+    .hero-note { display: flex; align-items: center; gap: 8px; margin-top: 27px; color: #62705f; font-size: .78rem; font-weight: 650; }
+    .hero-art { position: relative; min-height: 350px; }
+    .hero-circle { position: absolute; top: 50%; left: 52%; width: min(340px, 85%); aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid rgb(47 112 72 / 15%); border-radius: 50%; background: #d9e8bc; box-shadow: inset 0 0 0 23px rgb(255 255 255 / 22%), inset 0 0 0 50px rgb(255 255 255 / 20%); }
+    .hero-juice { position: absolute; top: 50%; left: 52%; display: grid; width: 210px; height: 285px; place-items: center; transform: translate(-50%, -45%) rotate(-7deg); border: 9px solid rgb(255 255 255 / 57%); border-top-width: 17px; border-radius: 32px 32px 48px 48px; background: linear-gradient(160deg, #f8a94e 0%, #ef7040 52%, #dc4f3d 100%); box-shadow: 0 30px 45px rgb(80 71 38 / 22%); font-size: 5rem; }
+    .hero-juice::before { position: absolute; top: -75px; right: 45px; width: 16px; height: 120px; transform: rotate(12deg); border-radius: 15px; background: #fdfcf3; content: ""; }
+    .fruit { position: absolute; display: grid; width: 66px; height: 66px; place-items: center; border-radius: 50%; background: #f9b557; box-shadow: 0 12px 25px rgb(84 74 40 / 15%); font-size: 2rem; }
+    .fruit-one { top: 19%; left: 9%; }
+    .fruit-two { right: 6%; bottom: 18%; width: 76px; height: 76px; background: #eaa1a0; }
+    .fruit-three { top: 16%; right: 11%; width: 47px; height: 47px; background: #bad17b; font-size: 1.5rem; }
+    .floating-tag { position: absolute; right: 3%; top: 36%; padding: 12px 15px; border-radius: 15px; background: var(--white); box-shadow: var(--shadow); font-size: .72rem; font-weight: 750; transform: rotate(5deg); }
+
+    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; padding: 0 0 24px; color: #687365; font-size: .8rem; font-weight: 650; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 8px; }
+    .trust-row b { color: var(--green); font-size: 1rem; }
+    .menu-section { background: var(--white); }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 0 30px; }
+    .filter-chip { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: white; color: #657166; cursor: pointer; font-size: .78rem; font-weight: 700; }
+    .filter-chip[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .product-card { overflow: hidden; border: 1px solid #eeeee7; border-radius: 19px; background: var(--white); transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-art { position: relative; display: grid; height: 180px; place-items: center; overflow: hidden; background: var(--product-bg, #f5e9d4); font-size: 5rem; }
+    .product-art::before, .product-art::after { position: absolute; width: 120px; height: 120px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 50%; content: ""; }
+    .product-art::before { top: -55px; left: -30px; }
+    .product-art::after { right: -40px; bottom: -65px; width: 155px; height: 155px; }
+    .product-label { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 6px 9px; border-radius: 999px; background: white; color: var(--green); font-size: .63rem; font-weight: 800; }
+    .product-info { padding: 16px; }
+    .product-title-row { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .product-title-row h3 { margin: 0; font-size: .98rem; letter-spacing: -.02em; }
+    .rating { flex: 0 0 auto; color: #d58e34; font-size: .72rem; font-weight: 750; }
+    .product-info p { min-height: 38px; margin: 8px 0 15px; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-size: .94rem; font-weight: 850; }
+    .price small { color: #879084; font-size: .66rem; font-weight: 500; }
+    .add-button { display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 50%; background: #edf3e6; color: var(--green); cursor: pointer; font-size: 1.25rem; font-weight: 700; }
+    .add-button:hover { background: var(--green); color: white; }
+
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 75px; }
+    .story-visual { position: relative; display: grid; min-height: 385px; place-items: center; overflow: hidden; border-radius: 28px; background: #f0dfc7; }
+    .story-visual::before { position: absolute; width: 260px; height: 260px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; box-shadow: 0 0 0 30px rgb(255 255 255 / 18%), 0 0 0 60px rgb(255 255 255 / 15%); content: ""; }
+    .story-visual span { z-index: 1; font-size: 8rem; filter: drop-shadow(0 16px 10px rgb(82 61 34 / 14%)); }
+    .story-badge { position: absolute; right: 8%; bottom: 9%; padding: 14px 18px; border-radius: 14px; background: var(--white); box-shadow: var(--shadow); font-size: .75rem; font-weight: 750; }
+    .story-copy h2 { margin: 10px 0 17px; font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: -.06em; line-height: 1.05; }
+    .story-copy > p { color: var(--muted); line-height: 1.8; }
+    .benefits { display: grid; gap: 15px; margin-top: 24px; }
+    .benefit { display: flex; align-items: flex-start; gap: 12px; }
+    .benefit-icon { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #eaf1dd; }
+    .benefit strong { display: block; margin: 1px 0 4px; font-size: .87rem; }
+    .benefit small { color: var(--muted); font-size: .76rem; line-height: 1.5; }
+
+    .contact-section { padding-top: 30px; }
+    .contact-card { display: grid; grid-template-columns: .88fr 1.12fr; gap: 55px; padding: 54px; border-radius: 27px; background: #e9efd9; }
+    .contact-copy h2 { margin: 10px 0 14px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1.05; }
+    .contact-copy p { color: #637060; font-size: .88rem; line-height: 1.75; }
+    .contact-links { display: grid; gap: 11px; margin-top: 25px; }
+    .contact-link { display: flex; align-items: center; gap: 11px; font-size: .81rem; font-weight: 700; }
+    .contact-link span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: white; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; align-content: center; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #53614f; font-size: .72rem; font-weight: 750; }
+    .field input, .field textarea { width: 100%; padding: 13px 14px; border: 1px solid rgb(32 54 43 / 12%); border-radius: 12px; outline: none; background: rgb(255 254 250 / 90%); color: var(--ink); font-size: .82rem; }
+    .field input:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(47 112 72 / 10%); }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .contact-form .button { justify-self: start; margin-top: 3px; }
+
+    .faq-section { padding-top: 38px; }
+    .faq-list { max-width: 760px; margin: auto; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 2px; border: 0; background: none; cursor: pointer; text-align: left; font-size: .91rem; font-weight: 750; }
+    .faq-question span:last-child { color: var(--green); font-size: 1.3rem; transition: transform .2s; }
+    .faq-answer { display: none; max-width: 680px; padding: 0 30px 18px 2px; color: var(--muted); font-size: .82rem; line-height: 1.7; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    footer { padding: 50px 0 25px; background: #203a2b; color: #fff; }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; padding-bottom: 38px; }
+    .footer-brand { max-width: 310px; }
+    .footer-brand .brand { color: white; }
+    .footer-brand p { color: #bec9bb; font-size: .79rem; line-height: 1.75; }
+    .footer-links { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 14px 24px; color: #dce5d8; font-size: .78rem; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 19px; border-top: 1px solid rgb(255 255 255 / 14%); color: #b7c3b4; font-size: .7rem; }
+    .floating-wa { position: fixed; z-index: 4; right: 22px; bottom: 22px; display: grid; width: 54px; height: 54px; place-items: center; border: 3px solid white; border-radius: 50%; background: #20b968; box-shadow: 0 8px 24px rgb(25 91 56 / 25%); color: white; font-size: 1.5rem; }
+
+    .overlay { position: fixed; z-index: 9; inset: 0; display: none; background: rgb(22 37 28 / 40%); }
+    .overlay.visible { display: block; }
+    .cart-panel { position: fixed; z-index: 10; top: 0; right: 0; display: flex; width: min(430px, 100%); height: 100dvh; flex-direction: column; padding: 25px; transform: translateX(102%); background: var(--white); box-shadow: -15px 0 50px rgb(24 43 31 / 14%); transition: transform .25s ease; }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-header h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.04em; }
+    .close-button { display: grid; width: 37px; height: 37px; place-items: center; border: 0; border-radius: 50%; background: #f0f1eb; cursor: pointer; font-size: 1.2rem; }
+    .cart-items { flex: 1; overflow: auto; padding: 14px 0; }
+    .empty-cart { display: grid; min-height: 220px; place-content: center; color: var(--muted); text-align: center; }
+    .empty-cart span { margin-bottom: 12px; font-size: 2.4rem; }
+    .cart-item { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .cart-item-art { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 14px; background: var(--product-bg, #f5e9d4); font-size: 1.8rem; }
+    .cart-item strong { display: block; font-size: .83rem; }
+    .cart-item small { color: var(--muted); font-size: .72rem; }
+    .quantity { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
+    .quantity button { display: grid; width: 23px; height: 23px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; cursor: pointer; }
+    .quantity span { font-size: .75rem; font-weight: 750; }
+    .cart-item-price { align-self: start; padding-top: 5px; font-size: .78rem; font-weight: 800; }
+    .cart-footer { padding-top: 16px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: .9rem; font-weight: 800; }
+    .cart-footer .button { width: 100%; }
+    .cart-hint { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: .68rem; line-height: 1.5; }
+    .toast { position: fixed; z-index: 15; bottom: 28px; left: 50%; padding: 12px 18px; transform: translate(-50%, 20px); border-radius: 999px; background: var(--ink); color: white; opacity: 0; pointer-events: none; font-size: .8rem; font-weight: 700; transition: .2s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 900px) {
+      .hero-card { padding-inline: 6%; }
+      .hero-art { transform: scale(.9); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-grid { gap: 40px; }
+      .contact-card { gap: 32px; padding: 38px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 32px, 500px); }
+      .section { padding: 68px 0; }
+      .announcement { font-size: .69rem; }
+      .nav-inner { min-height: 66px; }
+      .nav-links { position: absolute; top: 66px; right: 16px; left: 16px; display: none; align-items: stretch; gap: 0; padding: 9px 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border: 0; }
+      .nav-actions .button { display: none; }
+      .menu-toggle { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; cursor: pointer; font-size: 1.2rem; }
+      .hero { padding: 26px 0 47px; }
+      .hero-card { min-height: initial; grid-template-columns: 1fr; padding: 37px 25px 20px; border-radius: 22px; }
+      .hero-copy h1 { max-width: 400px; font-size: clamp(3rem, 13vw, 4.1rem); }
+      .hero-copy p { font-size: .9rem; }
+      .hero-art { min-height: 270px; margin-top: 2px; transform: scale(.79); transform-origin: center top; }
+      .hero-circle { width: 300px; }
+      .hero-juice { width: 178px; height: 244px; font-size: 4.2rem; }
+      .fruit-one { top: 12%; }
+      .fruit-two { bottom: 17%; }
+      .floating-tag { right: 0; top: 28%; }
+      .trust-row { justify-content: flex-start; gap: 12px 19px; padding: 0 3px; font-size: .72rem; }
+      .product-grid { gap: 11px; }
+      .product-art { height: 145px; font-size: 4rem; }
+      .product-info { padding: 12px; }
+      .product-info p { min-height: 50px; font-size: .7rem; }
+      .product-title-row h3 { font-size: .85rem; }
+      .rating { font-size: .63rem; }
+      .price { font-size: .83rem; }
+      .story-grid { grid-template-columns: 1fr; gap: 32px; }
+      .story-visual { min-height: 300px; }
+      .story-visual span { font-size: 6.5rem; }
+      .contact-section { padding-top: 0; }
+      .contact-card { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; border-radius: 21px; }
+      .contact-form { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-main { flex-direction: column; }
+      .footer-bottom { flex-direction: column; }
+      .floating-wa { right: 15px; bottom: 15px; width: 49px; height: 49px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Jus segar setiap hari 🍊 <span>Gratis ongkir</span> untuk pesanan pertama di atas Rp75.000</div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#beranda" aria-label="Segar Sari, ke beranda"><span class="brand-mark">🍊</span> segar sari</a>
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#tentang">Cerita kami</a><a href="#kontak">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-button" type="button" aria-label="Buka keranjang" data-open-cart>🛒<span class="cart-count" id="cart-count">0</span></button>
+        <a class="button" href="#menu">Pesan sekarang <span aria-hidden="true">→</span></a>
+        <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="wrap">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">Segar dari alam, dibuat dengan cinta</span>
+            <h1>Jus buah,<br><em>mood baik.</em></h1>
+            <p>Buah pilihan, tanpa pemanis buatan. Cara paling enak untuk kasih tubuhmu kebaikan setiap hari.</p>
+            <div class="hero-actions"><a class="button" href="#menu">Lihat menu <span aria-hidden="true">→</span></a><a class="button light" href="#tentang">Kenali kami</a></div>
+            <div class="hero-note"><span aria-hidden="true">✦</span> Dibuat segar setelah kamu memesan</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-circle"></div><div class="hero-juice">🍊</div>
+            <div class="fruit fruit-one">🍋</div><div class="fruit fruit-two">🍑</div><div class="fruit fruit-three">🍃</div>
+            <div class="floating-tag">100% buah pilihan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap trust-row" aria-label="Keunggulan Segar Sari">
+      <span><b>✳</b> Buah segar pilihan</span><span><b>✳</b> Tanpa pemanis buatan</span><span><b>✳</b> Dibuat saat dipesan</span><span><b>✳</b> Pesan mudah via WhatsApp</span>
+    </div>
+
+    <section class="section menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow">Pilih kesukaanmu</span><h2>Kesegaran dalam setiap tegukan.</h2><p>Semua diracik dari buah segar. Tambahkan ke keranjang dan pesan langsung lewat WhatsApp.</p></div>
+        <div class="filters" role="group" aria-label="Filter menu jus">
+          <button class="filter-chip" type="button" data-filter="semua" aria-pressed="true">Semua menu</button>
+          <button class="filter-chip" type="button" data-filter="favorit" aria-pressed="false">Favorit</button>
+          <button class="filter-chip" type="button" data-filter="segar" aria-pressed="false">Segar & ringan</button>
+          <button class="filter-chip" type="button" data-filter="energi" aria-pressed="false">Tambah energi</button>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="wrap story-grid">
+        <div class="story-visual" aria-hidden="true"><span>🍍🍊</span><div class="story-badge">Dari kebun ke gelas 🌿</div></div>
+        <div class="story-copy">
+          <span class="eyebrow">Cerita Segar Sari</span>
+          <h2>Yang baik untukmu, sesederhana buah.</h2>
+          <p>Kami percaya hidup sehat tak harus rumit. Segar Sari meracik buah-buahan pilihan jadi minuman yang enak, praktis, dan bikin harimu terasa lebih segar.</p>
+          <div class="benefits">
+            <div class="benefit"><span class="benefit-icon">🍎</span><div><strong>Bahan segar pilihan</strong><small>Buah disortir dan disiapkan setiap hari.</small></div></div>
+            <div class="benefit"><span class="benefit-icon">💧</span><div><strong>Rasa alami, tanpa ribet</strong><small>Tanpa pemanis buatan dan tanpa pengawet.</small></div></div>
+            <div class="benefit"><span class="benefit-icon">🥤</span><div><strong>Diracik setelah dipesan</strong><small>Kesegaran terbaik, langsung untukmu.</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="kontak">
+      <div class="wrap contact-card">
+        <div class="contact-copy">
+          <span class="eyebrow">Kami siap menyapa</span>
+          <h2>Ada yang ingin ditanyakan?</h2>
+          <p>Butuh info menu, pesanan untuk acara, atau ingin jadi partner? Tim kami siap membantu. Kirim pesan, kami lanjutkan obrolannya lewat WhatsApp.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="https://wa.me/6281188827003" target="_blank" rel="noopener noreferrer"><span>💬</span> Chat WhatsApp: 0811-8882-7003</a>
+            <div class="contact-link"><span>🕘</span> Setiap hari, 09.00–21.00 WIB</div>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="field"><label for="contact-name">Nama</label><input id="contact-name" name="name" autocomplete="name" placeholder="Nama kamu" required></div>
+          <div class="field"><label for="contact-phone">Nomor WhatsApp</label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required></div>
+          <div class="field full"><label for="contact-message">Pesan</label><textarea id="contact-message" name="message" placeholder="Ceritakan yang ingin kamu tanyakan..." required></textarea></div>
+          <button class="button" type="submit">Kirim pesan <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow">Pertanyaan umum</span><h2>Biar makin yakin.</h2></div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Apakah jus dibuat segar setelah dipesan?</span><span>+</span></button><div class="faq-answer">Ya! Jus kami diracik setelah pesanan diterima supaya kamu menikmati rasa dan kesegarannya dengan maksimal.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Bagaimana cara memesan?</span><span>+</span></button><div class="faq-answer">Pilih jus dari menu, masukkan ke keranjang, lalu tekan tombol checkout. Rincian pesanan akan disiapkan untuk dikirim ke WhatsApp kami.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Apakah tersedia pesanan untuk acara atau kemitraan?</span><span>+</span></button><div class="faq-answer">Tentu. Kirim pertanyaan melalui formulir kontak atau chat WhatsApp, lalu tim kami akan membantu membicarakan kebutuhanmu.</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand"><a class="brand" href="#beranda"><span class="brand-mark">🍊</span> segar sari</a><p>Segarnya buah pilihan untuk menemani harimu. Dibuat dengan cinta, dinikmati bersama.</p></div>
+        <nav class="footer-links" aria-label="Tautan footer"><a href="#menu">Menu jus</a><a href="#tentang">Tentang kami</a><a href="#kontak">Hubungi kami</a><a href="#faq">FAQ</a><a href="https://wa.me/6281188827003" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></nav>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Segar Sari. Jus buah, mood baik.</span><span>Dibuat segar untuk harimu 🍃</span></div>
+    </div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/6281188827003?text=Halo%20Segar%20Sari%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat Segar Sari di WhatsApp">☏</a>
+
+  <div class="overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="cart-header"><h2>Keranjang kamu</h2><button class="close-button" type="button" aria-label="Tutup keranjang" data-close-cart>×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cart-total">Rp0</span></div><button class="button" id="checkout-button" type="button">Pesan via WhatsApp <span aria-hidden="true">→</span></button><p class="cart-hint">Ongkir dan konfirmasi pesanan dibantu oleh tim kami di WhatsApp.</p></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = "6281188827003";
+    const products = [
+      { id: "jeruk", name: "Jeruk Ceria", description: "Jeruk manis yang segar, cocok kapan saja.", price: 18000, emoji: "🍊", category: ["favorit", "segar"], tag: "Paling laris", bg: "#fff0d9", rating: "4.9" },
+      { id: "mangga", name: "Mangga Tropis", description: "Mangga matang dengan rasa manis alami.", price: 22000, emoji: "🥭", category: ["favorit", "energi"], tag: "Favorit", bg: "#ffedc5", rating: "4.9" },
+      { id: "semangka", name: "Semangka Dingin", description: "Ringan dan menyegarkan di hari yang terik.", price: 18000, emoji: "🍉", category: ["segar"], tag: "Segar", bg: "#fce0d9", rating: "4.8" },
+      { id: "alpukat", name: "Alpukat Lembut", description: "Alpukat creamy untuk teman istirahatmu.", price: 24000, emoji: "🥑", category: ["energi"], tag: "Creamy", bg: "#e5eed8", rating: "4.8" },
+      { id: "nanas", name: "Nanas Cerah", description: "Manis-asam tropis yang bikin melek.", price: 19000, emoji: "🍍", category: ["segar", "energi"], tag: "Tropis", bg: "#fff0c8", rating: "4.7" },
+      { id: "stroberi", name: "Stroberi Merona", description: "Stroberi segar dengan warna dan rasa ceria.", price: 23000, emoji: "🍓", category: ["favorit", "segar"], tag: "Favorit", bg: "#fbe0e2", rating: "4.9" },
+      { id: "wortel", name: "Wortel Sehat", description: "Perpaduan wortel dan jeruk yang seimbang.", price: 20000, emoji: "🥕", category: ["energi"], tag: "Pilihan sehat", bg: "#ffe7d4", rating: "4.7" },
+      { id: "jambu", name: "Jambu Merah", description: "Jambu merah lembut, nikmat dan mengenyangkan.", price: 20000, emoji: "🍐", category: ["favorit"], tag: "Lembut", bg: "#f5e3db", rating: "4.8" }
+    ];
+    const money = value => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
+    const cart = new Map();
+    const grid = document.querySelector("#product-grid");
+    const cartPanel = document.querySelector("#cart-panel");
+    const overlay = document.querySelector("#cart-overlay");
+    let toastTimer;
+
+    function renderProducts(filter = "semua") {
+      const visible = products.filter(product => filter === "semua" || product.category.includes(filter));
+      grid.innerHTML = visible.map(product => `
+        <article class="product-card">
+          <div class="product-art" style="--product-bg:${product.bg}"><span class="product-label">${product.tag}</span>${product.emoji}</div>
+          <div class="product-info">
+            <div class="product-title-row"><h3>${product.name}</h3><span class="rating">★ ${product.rating}</span></div>
+            <p>${product.description}</p>
+            <div class="product-bottom"><span class="price">${money(product.price)} <small>/ gelas</small></span><button class="add-button" type="button" data-add="${product.id}" aria-label="Tambah ${product.name} ke keranjang">+</button></div>
+          </div>
+        </article>`).join("");
+    }
+
+    function renderCart() {
+      const items = [...cart.entries()];
+      const totalItems = items.reduce((sum, [, quantity]) => sum + quantity, 0);
+      const total = items.reduce((sum, [id, quantity]) => sum + products.find(product => product.id === id).price * quantity, 0);
+      document.querySelector("#cart-count").textContent = totalItems;
+      document.querySelector("#cart-total").textContent = money(total);
+      document.querySelector("#cart-items").innerHTML = items.length ? items.map(([id, quantity]) => {
+        const product = products.find(item => item.id === id);
+        return `<div class="cart-item">
+          <div class="cart-item-art" style="--product-bg:${product.bg}">${product.emoji}</div>
+          <div><strong>${product.name}</strong><small>${money(product.price)} / gelas</small>
+            <div class="quantity"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Kurangi ${product.name}">−</button><span>${quantity}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Tambah ${product.name}">+</button></div>
+          </div><span class="cart-item-price">${money(product.price * quantity)}</span>
+        </div>`;
+      }).join("") : '<div class="empty-cart"><span>🥤</span>Keranjangmu masih kosong.<br>Pilih jus favoritmu, yuk!</div>';
+      document.querySelector("#checkout-button").disabled = items.length === 0;
+      document.querySelector("#checkout-button").style.opacity = items.length ? "1" : ".55";
+    }
+
+    function showToast(message) {
+      const toast = document.querySelector("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
+    }
+
+    function setCartOpen(open) {
+      cartPanel.classList.toggle("open", open);
+      overlay.classList.toggle("visible", open);
+      cartPanel.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) cartPanel.querySelector("[data-close-cart]").focus();
+    }
+
+    document.querySelector(".filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      document.querySelectorAll(".filter-chip").forEach(chip => chip.setAttribute("aria-pressed", String(chip === button)));
+      renderProducts(button.dataset.filter);
+    });
+
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      cart.set(button.dataset.add, (cart.get(button.dataset.add) || 0) + 1);
+      renderCart();
+      showToast(`${products.find(product => product.id === button.dataset.add).name} ditambahkan`);
+    });
+
+    document.querySelector("#cart-items").addEventListener("click", event => {
+      const button = event.target.closest("[data-quantity]");
+      if (!button) return;
+      const id = button.dataset.quantity;
+      const quantity = (cart.get(id) || 0) + Number(button.dataset.change);
+      if (quantity > 0) cart.set(id, quantity);
+      else cart.delete(id);
+      renderCart();
+    });
+
+    document.querySelectorAll("[data-open-cart]").forEach(button => button.addEventListener("click", () => setCartOpen(true)));
+    document.querySelectorAll("[data-close-cart]").forEach(button => button.addEventListener("click", () => setCartOpen(false)));
+    overlay.addEventListener("click", () => setCartOpen(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setCartOpen(false);
+    });
+
+    document.querySelector("#checkout-button").addEventListener("click", () => {
+      if (!cart.size) return;
+      const lines = [...cart.entries()].map(([id, quantity]) => {
+        const product = products.find(item => item.id === id);
+        return `• ${product.name} x${quantity} — ${money(product.price * quantity)}`;
+      });
+      const total = [...cart.entries()].reduce((sum, [id, quantity]) => sum + products.find(item => item.id === id).price * quantity, 0);
+      const message = `Halo Segar Sari, saya mau pesan:%0A${encodeURIComponent(lines.join("\n"))}%0A%0ATotal: ${encodeURIComponent(money(total))}%0AMohon info ongkir dan cara pembayarannya.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.querySelector("#contact-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const message = `Halo Segar Sari!%0ANama: ${encodeURIComponent(data.get("name"))}%0ANomor WhatsApp: ${encodeURIComponent(data.get("phone"))}%0APesan: ${encodeURIComponent(data.get("message"))}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener,noreferrer");
+      event.currentTarget.reset();
+    });
+
+    document.querySelectorAll(".faq-question").forEach(button => button.addEventListener("click", () => {
+      const item = button.closest(".faq-item");
+      const open = item.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(open));
+    }));
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    menuToggle.addEventListener("click", () => {
+      const open = document.querySelector("#nav-links").classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+    });
+    document.querySelectorAll("#nav-links a").forEach(link => link.addEventListener("click", () => {
+      document.querySelector("#nav-links").classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Buka menu navigasi");
+    }));
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
