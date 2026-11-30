@@ -132,6 +132,11 @@
     .product-title-row h3 { margin: 0; font-size: .98rem; letter-spacing: -.02em; }
     .rating { flex: 0 0 auto; color: #d58e34; font-size: .72rem; font-weight: 750; }
     .product-info p { min-height: 38px; margin: 8px 0 15px; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+    .product-variants { display: grid; gap: 9px; margin: 14px 0; }
+    .variant-field { display: grid; gap: 5px; }
+    .variant-field label { color: #647064; font-size: .66rem; font-weight: 750; }
+    .variant-field select { width: 100%; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; outline: none; background: white; color: var(--ink); font-size: .72rem; }
+    .variant-field select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgb(47 112 72 / 10%); }
     .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .price { font-size: .94rem; font-weight: 850; }
     .price small { color: #879084; font-size: .66rem; font-weight: 500; }
@@ -392,7 +397,7 @@
 
     <section class="section menu-section" id="menu">
       <div class="wrap">
-        <div class="section-heading"><span class="eyebrow">Pilih kesukaanmu</span><h2>Kesegaran dalam setiap tegukan.</h2><p>Semua diracik dari buah segar. Tambahkan ke keranjang dan pesan langsung lewat WhatsApp.</p></div>
+        <div class="section-heading"><span class="eyebrow">Pilih kesukaanmu</span><h2>Kesegaran dalam setiap tegukan.</h2><p>Pilih ukuran gelas dan tingkat gula untuk setiap menu. Harga dasar untuk ukuran kecil; ukuran besar tambah Rp5.000. Pilihan gula tanpa biaya tambahan.</p></div>
         <div class="filters" role="group" aria-label="Filter menu jus">
           <button class="filter-chip" type="button" data-filter="semua" aria-pressed="true">Semua menu</button>
           <button class="filter-chip" type="button" data-filter="favorit" aria-pressed="false">Favorit</button>
@@ -560,6 +565,15 @@
       { id: "wortel", name: "Wortel Sehat", description: "Perpaduan wortel segar yang alami dan menyegarkan.", price: 20000, image: "assets/wortel.jpg", category: ["energi"], tag: "Pilihan sehat", bg: "#ffe7d4", rating: "4.7" },
       { id: "jambu", name: "Jambu Merah", description: "Jambu merah lembut, nikmat dan mengenyangkan.", price: 20000, image: "assets/jambu.jpg", category: ["favorit"], tag: "Lembut", bg: "#f5e3db", rating: "4.8" }
     ];
+    const SIZE_OPTIONS = [
+      { id: "small", label: "Kecil · 12 oz", surcharge: 0 },
+      { id: "large", label: "Besar · 16 oz (+Rp5.000)", surcharge: 5000 }
+    ];
+    const SUGAR_OPTIONS = [
+      { id: "normal", label: "Normal" },
+      { id: "less", label: "Less sugar" },
+      { id: "none", label: "No sugar" }
+    ];
     const money = value => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
     const cart = new Map();
     const grid = document.querySelector("#product-grid");
@@ -572,9 +586,16 @@
 
     try {
       const savedCart = JSON.parse(localStorage.getItem("pokat-kocok-cart") || "[]");
-      savedCart.forEach(([id, quantity]) => {
-        if (products.some(product => product.id === id) && Number.isInteger(quantity) && quantity > 0) {
-          cart.set(id, quantity);
+      savedCart.forEach(([savedKey, quantity]) => {
+        const [id, size = "small", sugar = "normal"] = savedKey.split("::");
+        if (
+          products.some(product => product.id === id) &&
+          SIZE_OPTIONS.some(option => option.id === size) &&
+          SUGAR_OPTIONS.some(option => option.id === sugar) &&
+          Number.isInteger(quantity) &&
+          quantity > 0
+        ) {
+          cart.set(`${id}::${size}::${sugar}`, quantity);
         }
       });
     } catch (_) {
@@ -589,6 +610,14 @@
       } catch (_) {
         // Local storage may be unavailable in private or restricted browser modes.
       }
+    }
+
+    function getVariant(key) {
+      const [id, sizeId, sugarId] = key.split("::");
+      const product = products.find(item => item.id === id);
+      const size = SIZE_OPTIONS.find(option => option.id === sizeId);
+      const sugar = SUGAR_OPTIONS.find(option => option.id === sugarId);
+      return { product, size, sugar, unitPrice: product.price + size.surcharge };
     }
 
     function renderProducts(filter = "semua") {
@@ -610,7 +639,11 @@
           <div class="product-info">
             <div class="product-title-row"><h3>${product.name}</h3><span class="rating">★ ${product.rating}</span></div>
             <p>${product.description}</p>
-            <div class="product-bottom"><span class="price">${money(product.price)} <small>/ gelas</small></span><button class="add-button" type="button" data-add="${product.id}" aria-label="Tambah ${product.name} ke keranjang">+</button></div>
+            <div class="product-variants">
+              <div class="variant-field"><label for="size-${product.id}">Ukuran gelas</label><select id="size-${product.id}" data-size>${SIZE_OPTIONS.map(option => `<option value="${option.id}">${option.label}</option>`).join("")}</select></div>
+              <div class="variant-field"><label for="sugar-${product.id}">Tingkat gula</label><select id="sugar-${product.id}" data-sugar>${SUGAR_OPTIONS.map(option => `<option value="${option.id}">${option.label}</option>`).join("")}</select></div>
+            </div>
+            <div class="product-bottom"><span class="price">${money(product.price)} <small>/ kecil</small></span><button class="add-button" type="button" data-add="${product.id}" aria-label="Tambah ${product.name} ke keranjang">+</button></div>
           </div>
         </article>`).join("");
     }
@@ -618,18 +651,18 @@
     function renderCart() {
       const items = [...cart.entries()];
       const totalItems = items.reduce((sum, [, quantity]) => sum + quantity, 0);
-      const total = items.reduce((sum, [id, quantity]) => sum + products.find(product => product.id === id).price * quantity, 0);
+      const total = items.reduce((sum, [key, quantity]) => sum + getVariant(key).unitPrice * quantity, 0);
       document.querySelector("#cart-count").textContent = totalItems;
       document.querySelector("#cart-total").textContent = money(total);
       document.querySelector("#receipt-items").textContent = `${totalItems} gelas`;
       saveCart();
-      document.querySelector("#cart-items").innerHTML = items.length ? items.map(([id, quantity]) => {
-        const product = products.find(item => item.id === id);
+      document.querySelector("#cart-items").innerHTML = items.length ? items.map(([key, quantity]) => {
+        const { product, size, sugar, unitPrice } = getVariant(key);
         return `<div class="cart-item">
           <div class="cart-item-art" style="--product-bg:${product.bg}"><img src="${product.image}" alt="${product.name}"></div>
-          <div><strong>${product.name}</strong><small>${money(product.price)} / gelas</small>
-            <div class="quantity"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Kurangi ${product.name}">−</button><span>${quantity}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Tambah ${product.name}">+</button></div>
-          </div><span class="cart-item-price">${money(product.price * quantity)}</span>
+          <div><strong>${product.name}</strong><small>${size.label.split(" (")[0]} · ${sugar.label} · ${money(unitPrice)} / gelas</small>
+            <div class="quantity"><button type="button" data-quantity="${key}" data-change="-1" aria-label="Kurangi ${product.name}">−</button><span>${quantity}</span><button type="button" data-quantity="${key}" data-change="1" aria-label="Tambah ${product.name}">+</button></div>
+          </div><span class="cart-item-price">${money(unitPrice * quantity)}</span>
         </div>`;
       }).join("") : '<div class="empty-cart"><span>🥤</span>Keranjangmu masih kosong.<br>Pilih jus favoritmu, yuk!</div>';
       document.querySelector("#checkout-button").disabled = items.length === 0;
@@ -678,7 +711,11 @@
     grid.addEventListener("click", event => {
       const button = event.target.closest("[data-add]");
       if (!button) return;
-      cart.set(button.dataset.add, (cart.get(button.dataset.add) || 0) + 1);
+      const card = button.closest(".product-card");
+      const size = card.querySelector("[data-size]").value;
+      const sugar = card.querySelector("[data-sugar]").value;
+      const key = `${button.dataset.add}::${size}::${sugar}`;
+      cart.set(key, (cart.get(key) || 0) + 1);
       renderCart();
       showToast(`${products.find(product => product.id === button.dataset.add).name} ditambahkan`);
     });
@@ -714,18 +751,18 @@
       const paymentLabel = paymentMethod === "E-Wallet"
         ? `E-Wallet (${selectedEwallet.value})`
         : "Bayar di tempat (COD)";
-      const items = [...cart.entries()].map(([id, quantity]) => {
-        const product = products.find(item => item.id === id);
-        return { product, quantity, subtotal: product.price * quantity };
+      const items = [...cart.entries()].map(([key, quantity]) => {
+        const variant = getVariant(key);
+        return { ...variant, quantity, subtotal: variant.unitPrice * quantity };
       });
       const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
       const total = items.reduce((sum, item) => sum + item.subtotal, 0);
-      const lines = items.map(({ product, quantity, subtotal }) =>
-        `• ${product.name} x${quantity} — ${money(subtotal)}`
+      const lines = items.map(({ product, size, sugar, quantity, subtotal }) =>
+        `• ${product.name} (${quantity}x) · ${size.label.split(" (")[0]} · ${sugar.label} — ${money(subtotal)}`
       );
       checkoutMessage = `Halo Pokat Kocok Pringsewu,\n\nSTRUK PEMBELIAN\n${lines.join("\n")}\n\nJumlah item: ${totalItems} gelas\nTotal pesanan: ${money(total)}\nMetode pembayaran: ${paymentLabel}\n\nMohon konfirmasi ketersediaan, ongkir, dan metode bayar.`;
-      document.querySelector("#receipt-lines").innerHTML = items.map(({ product, quantity, subtotal }) => `
-        <div class="receipt-line"><span>${product.name} × ${quantity}</span><strong>${money(subtotal)}</strong></div>
+      document.querySelector("#receipt-lines").innerHTML = items.map(({ product, size, sugar, quantity, subtotal }) => `
+        <div class="receipt-line"><span>${product.name} · ${size.label.split(" (")[0]} · ${sugar.label} × ${quantity}</span><strong>${money(subtotal)}</strong></div>
       `).join("") + `<div class="receipt-line"><span>Jumlah item</span><strong>${totalItems} gelas</strong></div>`;
       document.querySelector("#receipt-dialog-total").textContent = money(total);
       document.querySelector("#receipt-dialog-payment").textContent = `Metode pembayaran: ${paymentLabel}`;

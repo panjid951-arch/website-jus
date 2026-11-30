@@ -21,6 +21,7 @@ Lalu buka `http://localhost:8000`.
 ## Fitur
 
 - Katalog jus dengan filter kategori.
+- Pilihan ukuran kecil (12 oz) atau besar (16 oz, +Rp5.000), serta gula normal, less sugar, atau no sugar.
 - Pencarian menu berdasarkan nama dan deskripsi.
 - Keranjang belanja interaktif dan ringkasan total.
 - Keranjang tersimpan otomatis di browser.
