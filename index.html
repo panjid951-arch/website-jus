@@ -220,6 +220,20 @@
     .receipt-preview { margin: 0 0 14px; padding: 12px 13px; border: 1px dashed #cfd5c5; border-radius: 12px; background: #fff; }
     .receipt-preview strong { display: block; margin-bottom: 7px; font-size: .73rem; }
     .receipt-preview div { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .68rem; line-height: 1.55; }
+    .receipt-dialog { width: min(440px, calc(100% - 32px)); max-height: min(80dvh, 680px); padding: 0; border: 0; border-radius: 22px; background: var(--white); color: var(--ink); box-shadow: 0 24px 80px rgb(22 37 28 / 30%); }
+    .receipt-dialog::backdrop { background: rgb(22 37 28 / 58%); backdrop-filter: blur(3px); }
+    .receipt-dialog-inner { padding: 24px; }
+    .receipt-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+    .receipt-dialog-header h2 { margin: 0 0 5px; font-size: 1.25rem; }
+    .receipt-dialog-header p { margin: 0; color: var(--muted); font-size: .72rem; }
+    .receipt-lines { display: grid; gap: 10px; max-height: 36dvh; overflow-y: auto; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+    .receipt-line { display: flex; justify-content: space-between; gap: 12px; font-size: .78rem; }
+    .receipt-line span:first-child { color: var(--muted); }
+    .receipt-dialog-total { display: flex; justify-content: space-between; padding: 15px 0; font-size: .9rem; font-weight: 850; }
+    .receipt-payment { margin: 0 0 16px; padding: 11px 12px; border-radius: 11px; background: #edf3e6; font-size: .75rem; }
+    .receipt-dialog-actions { display: flex; gap: 9px; }
+    .receipt-dialog-actions .button { flex: 1; }
+    .receipt-dialog-actions .button.light { border: 1px solid var(--line); box-shadow: none; }
     .cart-footer .button { width: 100%; }
     .cart-hint { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: .68rem; line-height: 1.5; }
     .toast { position: fixed; z-index: 15; bottom: 28px; left: 50%; padding: 12px 18px; transform: translate(-50%, 20px); border-radius: 999px; background: var(--ink); color: white; opacity: 0; pointer-events: none; font-size: .8rem; font-weight: 700; transition: .2s; }
@@ -273,7 +287,8 @@
       .fruit-one { top: 12%; }
       .fruit-two { bottom: 17%; }
       .floating-tag { right: 0; top: 28%; }
-      .trust-row { justify-content: flex-start; gap: 12px 19px; padding: 0 3px; font-size: .72rem; }
+      .trust-row { justify-content: center; gap: 12px 19px; padding: 0 3px 24px; font-size: .72rem; text-align: center; }
+      .trust-row span { justify-content: center; }
       .product-grid { gap: 11px; }
       .product-art { height: 145px; font-size: 4rem; }
       .product-info { padding: 12px; }
@@ -451,7 +466,7 @@
           <h2>Ada yang ingin ditanyakan?</h2>
           <p>Butuh info menu, pesanan untuk acara, atau ingin jadi partner? Tim kami siap membantu. Kirim pesan, kami lanjutkan obrolannya lewat WhatsApp.</p>
           <div class="contact-links">
-            <a class="contact-link" href="https://wa.me/6281188827003" target="_blank" rel="noopener noreferrer"><span>💬</span> Chat WhatsApp: 0811-8882-7003</a>
+            <a class="contact-link" href="https://wa.me/6282376890370" target="_blank" rel="noopener noreferrer"><span>💬</span> Chat WhatsApp: 0823-7689-0370</a>
             <div class="contact-link"><span>🕘</span> Setiap hari, 09.00–21.00 WIB</div>
           </div>
         </div>
@@ -480,13 +495,13 @@
     <div class="wrap">
       <div class="footer-main">
         <div class="footer-brand"><a class="brand" href="#beranda"><span class="brand-mark">🥑</span> pokat kocok</a><p>Pokat kocok creamy dan segar untuk menemani harimu di Pringsewu.</p></div>
-        <nav class="footer-links" aria-label="Tautan footer"><a href="#menu">Menu pokat</a><a href="#tentang">Tentang kami</a><a href="#lokasi">Lokasi</a><a href="#kontak">Hubungi kami</a><a href="#faq">FAQ</a><a href="https://wa.me/6281188827003" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></nav>
+        <nav class="footer-links" aria-label="Tautan footer"><a href="#menu">Menu pokat</a><a href="#tentang">Tentang kami</a><a href="#lokasi">Lokasi</a><a href="#kontak">Hubungi kami</a><a href="#faq">FAQ</a><a href="https://wa.me/6282376890370" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></nav>
       </div>
       <div class="footer-bottom"><span>© <span id="year"></span> Pokat Kocok Pringsewu.</span><span>Creamy, segar, bikin mood 🍃</span></div>
     </div>
   </footer>
 
-  <a class="floating-wa" href="https://wa.me/6281188827003?text=Halo%20Pokat%20Kocok%20Pringsewu%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat Pokat Kocok di WhatsApp">☏</a>
+  <a class="floating-wa" href="https://wa.me/6282376890370?text=Halo%20Pokat%20Kocok%20Pringsewu%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat Pokat Kocok di WhatsApp">☏</a>
 
   <div class="overlay" id="cart-overlay"></div>
   <aside class="cart-panel" id="cart-panel" aria-label="Keranjang belanja" aria-hidden="true">
@@ -516,10 +531,25 @@
       <p class="cart-hint">Konfirmasi alamat, ongkir, dan bukti pembayaran dibantu melalui WhatsApp.</p>
     </div>
   </aside>
+  <dialog class="receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-dialog-title">
+    <div class="receipt-dialog-inner">
+      <div class="receipt-dialog-header">
+        <div><h2 id="receipt-dialog-title">Struk Pembelian</h2><p>Pokat Kocok Pringsewu · Ringkasan pesanan</p></div>
+        <button class="close-button" id="close-receipt" type="button" aria-label="Tutup struk">×</button>
+      </div>
+      <div class="receipt-lines" id="receipt-lines"></div>
+      <div class="receipt-dialog-total"><span>Total pembayaran</span><span id="receipt-dialog-total"></span></div>
+      <p class="receipt-payment" id="receipt-dialog-payment"></p>
+      <div class="receipt-dialog-actions">
+        <button class="button light" id="edit-receipt" type="button">Kembali</button>
+        <button class="button" id="confirm-checkout" type="button">Lanjut ke WhatsApp →</button>
+      </div>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const WHATSAPP_NUMBER = "6281188827003";
+    const WHATSAPP_NUMBER = "6282376890370";
     const products = [
       { id: "jeruk", name: "Jeruk Ceria", description: "Jeruk manis yang segar, cocok kapan saja.", price: 18000, image: "assets/jeruk.jpg", category: ["favorit", "segar"], tag: "Paling laris", bg: "#fff0d9", rating: "4.9" },
       { id: "mangga", name: "Mangga Tropis", description: "Mangga matang dengan rasa manis alami.", price: 22000, image: "assets/mangga.jpg", category: ["favorit", "energi"], tag: "Favorit", bg: "#ffedc5", rating: "4.9" },
@@ -538,6 +568,7 @@
     let activeFilter = "semua";
     let searchQuery = "";
     let toastTimer;
+    let checkoutMessage = "";
 
     try {
       const savedCart = JSON.parse(localStorage.getItem("pokat-kocok-cart") || "[]");
@@ -683,13 +714,33 @@
       const paymentLabel = paymentMethod === "E-Wallet"
         ? `E-Wallet (${selectedEwallet.value})`
         : "Bayar di tempat (COD)";
-      const lines = [...cart.entries()].map(([id, quantity]) => {
+      const items = [...cart.entries()].map(([id, quantity]) => {
         const product = products.find(item => item.id === id);
-        return `• ${product.name} x${quantity} — ${money(product.price * quantity)}`;
+        return { product, quantity, subtotal: product.price * quantity };
       });
-      const total = [...cart.entries()].reduce((sum, [id, quantity]) => sum + products.find(item => item.id === id).price * quantity, 0);
-      const message = `Halo Pokat Kocok Pringsewu,\n\nSTRUK PEMBELIAN\n${lines.join("\n")}\n\nJumlah item: ${[...cart.values()].reduce((sum, quantity) => sum + quantity, 0)} gelas\nTotal pesanan: ${money(total)}\nMetode pembayaran: ${paymentLabel}\n\nMohon konfirmasi ketersediaan, ongkir, dan metode bayar.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+      const total = items.reduce((sum, item) => sum + item.subtotal, 0);
+      const lines = items.map(({ product, quantity, subtotal }) =>
+        `• ${product.name} x${quantity} — ${money(subtotal)}`
+      );
+      checkoutMessage = `Halo Pokat Kocok Pringsewu,\n\nSTRUK PEMBELIAN\n${lines.join("\n")}\n\nJumlah item: ${totalItems} gelas\nTotal pesanan: ${money(total)}\nMetode pembayaran: ${paymentLabel}\n\nMohon konfirmasi ketersediaan, ongkir, dan metode bayar.`;
+      document.querySelector("#receipt-lines").innerHTML = items.map(({ product, quantity, subtotal }) => `
+        <div class="receipt-line"><span>${product.name} × ${quantity}</span><strong>${money(subtotal)}</strong></div>
+      `).join("") + `<div class="receipt-line"><span>Jumlah item</span><strong>${totalItems} gelas</strong></div>`;
+      document.querySelector("#receipt-dialog-total").textContent = money(total);
+      document.querySelector("#receipt-dialog-payment").textContent = `Metode pembayaran: ${paymentLabel}`;
+      document.querySelector("#receipt-dialog").showModal();
+    });
+
+    document.querySelector("#close-receipt").addEventListener("click", () => {
+      document.querySelector("#receipt-dialog").close();
+    });
+    document.querySelector("#edit-receipt").addEventListener("click", () => {
+      document.querySelector("#receipt-dialog").close();
+    });
+    document.querySelector("#confirm-checkout").addEventListener("click", () => {
+      if (!checkoutMessage) return;
+      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(checkoutMessage)}`;
     });
 
     document.querySelector("#contact-form").addEventListener("submit", event => {

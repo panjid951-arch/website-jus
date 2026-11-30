@@ -29,4 +29,4 @@ Lalu buka `http://localhost:8000`.
 - Navigasi responsif, FAQ interaktif, dan tautan kontak.
 - Animasi hero, produk, efek masuk saat gulir, dan feedback toast.
 
-Nomor WhatsApp bisnis saat ini `6281188827003`. Ubah nilai `WHATSAPP_NUMBER` di `index.html` bila ingin memakai nomor lain.
+Nomor WhatsApp bisnis saat ini `6282376890370`. Ubah nilai `WHATSAPP_NUMBER` di `index.html` bila ingin memakai nomor lain.
