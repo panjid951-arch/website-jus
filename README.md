@@ -1,6 +1,10 @@
-# Segar Sari — Website Toko Jus
+# Pokat Kocok Pringsewu — Website Minuman
 
-Website katalog jus buah responsif dengan pemesanan melalui WhatsApp.
+Website katalog Pokat Kocok Pringsewu yang responsif dengan pemesanan melalui WhatsApp.
+
+Lokasi utama:
+
+`Jl. Jenderal Sudirman No. 88, Pringsewu Utara, Kabupaten Pringsewu, Lampung 35373`
 
 ## Menjalankan
 

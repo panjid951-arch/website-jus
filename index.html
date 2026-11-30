@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7ef">
-  <meta name="description" content="Jus buah segar, dibuat setiap hari dari buah pilihan. Pesan jus favoritmu dengan mudah di Segar Sari.">
-  <title>Segar Sari — Jus Buah, Mood Baik</title>
+  <meta name="description" content="Pokat Kocok Pringsewu — minuman alpukat kocok segar yang dibuat dari bahan pilihan. Pesan langsung dari Pringsewu Utara.">
+  <title>Pokat Kocok Pringsewu — Segar, Creamy, Bikin Mood</title>
   <link rel="preload" as="image" href="assets/hero.jpg">
   <style>
     :root {
@@ -75,6 +75,40 @@
     .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; padding: 0 0 24px; color: #687365; font-size: .8rem; font-weight: 650; }
     .trust-row span { display: inline-flex; align-items: center; gap: 8px; }
     .trust-row b { color: var(--green); font-size: 1rem; }
+    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 20px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
+    .stat { padding: 24px 18px; text-align: center; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; margin-bottom: 5px; color: var(--green); font-size: 1.65rem; letter-spacing: -.05em; }
+    .stat span { color: var(--muted); font-size: .75rem; font-weight: 700; }
+    .steps-section { background: #203a2b; color: white; }
+    .steps-section .section-heading p { color: #bec9bb; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-card { position: relative; min-height: 210px; padding: 28px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 20px; background: rgb(255 255 255 / 6%); }
+    .step-number { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font-weight: 850; }
+    .step-card h3 { margin: 24px 0 8px; font-size: 1.06rem; }
+    .step-card p { margin: 0; color: #cbd5c8; font-size: .82rem; line-height: 1.7; }
+    .promo-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 18px; }
+    .promo-card { position: relative; min-height: 260px; overflow: hidden; border-radius: 24px; background: #dce8bd; }
+    .promo-card.featured { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; padding: 36px 42px; }
+    .promo-card.featured img { position: absolute; right: 0; bottom: 0; width: 42%; height: 100%; object-fit: cover; }
+    .promo-copy { position: relative; z-index: 1; max-width: 410px; }
+    .promo-copy h2 { margin: 10px 0 12px; font-size: clamp(1.9rem, 3vw, 2.8rem); letter-spacing: -.055em; line-height: 1.05; }
+    .promo-copy p { max-width: 330px; color: #60705f; line-height: 1.65; }
+    .promo-side { display: grid; place-content: center; padding: 30px; background: #f1b66a; text-align: center; }
+    .promo-side strong { display: block; font-size: 3.2rem; letter-spacing: -.08em; }
+    .promo-side span { font-size: .78rem; font-weight: 800; }
+    .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .testimonial { padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+    .testimonial-stars { color: #d58e34; letter-spacing: .08em; }
+    .testimonial p { min-height: 78px; color: #5f6b60; font-size: .84rem; line-height: 1.75; }
+    .testimonial strong { display: block; font-size: .82rem; }
+    .testimonial small { color: var(--muted); font-size: .7rem; }
+    .location-card { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border-radius: 25px; background: #e9efd9; }
+    .location-copy { padding: 44px; }
+    .location-copy h2 { margin: 10px 0 16px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1.05; }
+    .location-copy p { color: #637060; line-height: 1.7; }
+    .location-map { min-height: 330px; background: linear-gradient(135deg, #d2dfa9, #f2d6a1); }
+    .location-map iframe { width: 100%; height: 100%; min-height: 330px; border: 0; }
     .menu-section { background: var(--white); }
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 0 30px; }
     .menu-toolbar { display: flex; max-width: 760px; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 20px; }
@@ -237,6 +271,15 @@
       .story-grid { grid-template-columns: 1fr; gap: 32px; }
       .story-visual { min-height: 300px; }
       .story-visual span { font-size: 6.5rem; }
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+      .steps-grid, .testimonials { grid-template-columns: 1fr; }
+      .promo-grid { grid-template-columns: 1fr; }
+      .promo-card.featured { min-height: 390px; grid-template-columns: 1fr; align-items: start; padding: 29px 24px; }
+      .promo-card.featured img { top: auto; width: 100%; height: 55%; }
+      .location-card { grid-template-columns: 1fr; }
+      .location-copy { padding: 30px 24px; }
       .contact-section { padding-top: 0; }
       .contact-card { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; border-radius: 21px; }
       .contact-form { grid-template-columns: 1fr; }
@@ -252,12 +295,12 @@
   </style>
 </head>
 <body>
-  <div class="announcement">Jus segar setiap hari 🍊 <span>Gratis ongkir</span> untuk pesanan pertama di atas Rp75.000</div>
+  <div class="announcement">Pokat segar setiap hari 🥑 <span>Pesan mudah</span> untuk dinikmati di Pringsewu</div>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#beranda" aria-label="Segar Sari, ke beranda"><span class="brand-mark">🍊</span> segar sari</a>
+      <a class="brand" href="#beranda" aria-label="Pokat Kocok, ke beranda"><span class="brand-mark">🥑</span> pokat kocok</a>
       <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
-        <a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#tentang">Cerita kami</a><a href="#kontak">Kontak</a>
+        <a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#cara-pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a>
       </nav>
       <div class="nav-actions">
         <button class="cart-button" type="button" aria-label="Buka keranjang" data-open-cart>🛒<span class="cart-count" id="cart-count">0</span></button>
@@ -272,11 +315,11 @@
       <div class="wrap">
         <div class="hero-card">
           <div class="hero-copy">
-            <span class="eyebrow">Segar dari alam, dibuat dengan cinta</span>
-            <h1>Jus buah,<br><em>mood baik.</em></h1>
-            <p>Buah pilihan, tanpa pemanis buatan. Cara paling enak untuk kasih tubuhmu kebaikan setiap hari.</p>
+            <span class="eyebrow">Pokat kocok asli Pringsewu</span>
+            <h1>Creamy,<br><em>segar & nikmat.</em></h1>
+            <p>Pokat pilihan yang dikocok lembut hingga creamy. Bikin lelah hilang, mood kembali segar.</p>
             <div class="hero-actions"><a class="button" href="#menu">Lihat menu <span aria-hidden="true">→</span></a><a class="button light" href="#tentang">Kenali kami</a></div>
-            <div class="hero-note"><span aria-hidden="true">✦</span> Dibuat segar setelah kamu memesan</div>
+            <div class="hero-note"><span aria-hidden="true">✦</span> Dikocok segar setelah kamu memesan</div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="hero-circle"></div>
@@ -290,9 +333,34 @@
       </div>
     </section>
 
-    <div class="wrap trust-row" aria-label="Keunggulan Segar Sari">
-      <span><b>✳</b> Buah segar pilihan</span><span><b>✳</b> Tanpa pemanis buatan</span><span><b>✳</b> Dibuat saat dipesan</span><span><b>✳</b> Pesan mudah via WhatsApp</span>
+    <div class="wrap trust-row" aria-label="Keunggulan Pokat Kocok">
+      <span><b>✳</b> Alpukat segar pilihan</span><span><b>✳</b> Dikocok saat dipesan</span><span><b>✳</b> Tekstur creamy lembut</span><span><b>✳</b> Pesan mudah via WhatsApp</span>
     </div>
+
+    <div class="wrap stats-strip" aria-label="Ringkasan Pokat Kocok">
+      <div class="stat"><strong>Fresh</strong><span>Bahan segar setiap hari</span></div>
+      <div class="stat"><strong>8</strong><span>Pilihan menu favorit</span></div>
+      <div class="stat"><strong>Pringsewu</strong><span>Asli dari kota Lampung</span></div>
+      <div class="stat"><strong>Daily</strong><span>Buka setiap hari</span></div>
+    </div>
+
+    <section class="section" aria-label="Promo utama">
+      <div class="wrap promo-grid">
+        <div class="promo-card featured">
+          <div class="promo-copy">
+            <span class="eyebrow">Promo teman ngopi</span>
+            <h2>Dingin, creamy, dan bikin puas.</h2>
+            <p>Pilih paket favoritmu atau pesan gelas tunggal untuk menemani aktivitas harian.</p>
+            <a class="button" href="#menu">Cari rasa favorit <span aria-hidden="true">→</span></a>
+          </div>
+          <img src="assets/alpukat.jpg" alt="Pokat kocok creamy" width="700" height="1050" loading="lazy" decoding="async">
+        </div>
+        <div class="promo-card promo-side">
+          <strong>🥑</strong>
+          <span>POKAT PILIHAN<br>HARIAN</span>
+        </div>
+      </div>
+    </section>
 
     <section class="section menu-section" id="menu">
       <div class="wrap">
@@ -315,14 +383,50 @@
       <div class="wrap story-grid">
         <div class="story-visual" aria-hidden="true"><img src="assets/mangga.jpg" alt=""><div class="story-badge">Dari kebun ke gelas 🌿</div></div>
         <div class="story-copy">
-          <span class="eyebrow">Cerita Segar Sari</span>
-          <h2>Yang baik untukmu, sesederhana buah.</h2>
-          <p>Kami percaya hidup sehat tak harus rumit. Segar Sari meracik buah-buahan pilihan jadi minuman yang enak, praktis, dan bikin harimu terasa lebih segar.</p>
+          <span class="eyebrow">Cerita Pokat Kocok</span>
+          <h2>Dari alpukat pilihan, jadi minuman yang bikin mood.</h2>
+          <p>Pokat Kocok Pringsewu hadir untuk menyajikan alpukat segar dengan tekstur creamy, rasa seimbang, dan cara pesan yang mudah dari mana saja.</p>
           <div class="benefits">
             <div class="benefit"><span class="benefit-icon">🍎</span><div><strong>Bahan segar pilihan</strong><small>Buah disortir dan disiapkan setiap hari.</small></div></div>
             <div class="benefit"><span class="benefit-icon">💧</span><div><strong>Rasa alami, tanpa ribet</strong><small>Tanpa pemanis buatan dan tanpa pengawet.</small></div></div>
             <div class="benefit"><span class="benefit-icon">🥤</span><div><strong>Diracik setelah dipesan</strong><small>Kesegaran terbaik, langsung untukmu.</small></div></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="cara-pesan">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow" style="color:var(--lime)">Gampang sekali</span><h2>Cara pesan Pokat Kocok.</h2><p>Tiga langkah singkat, pesananmu siap dinikmati.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">1</span><h3>Pilih menu</h3><p>Lihat katalog, cek rasa favorit, lalu masukkan jumlah pesanan ke keranjang.</p></article>
+          <article class="step-card"><span class="step-number">2</span><h3>Konfirmasi pesanan</h3><p>Tekan tombol WhatsApp untuk mengirim rincian pesanan beserta totalnya.</p></article>
+          <article class="step-card"><span class="step-number">3</span><h3>Nikmati kesegaran</h3><p>Tim kami konfirmasi ketersediaan, alamat pengiriman, dan waktu pengambilan.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Testimoni pelanggan">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow">Cerita pelanggan</span><h2>Dicoba, langsung jatuh cinta.</h2><p>Rasa creamy dan kesegaran yang cocok dinikmati kapan saja.</p></div>
+        <div class="testimonials">
+          <article class="testimonial"><div class="testimonial-stars">★★★★★</div><p>“Poknya lembut banget, tidak terlalu manis, dan langsung terasa segar.”</p><strong>Rina</strong><small>Warga Pringsewu</small></article>
+          <article class="testimonial"><div class="testimonial-stars">★★★★★</div><p>“Pesan gampang lewat WhatsApp. Cocok buat nemenin istirahat siang.”</p><strong>Dimas</strong><small>Pelanggan setia</small></article>
+          <article class="testimonial"><div class="testimonial-stars">★★★★★</div><p>“Pilihan rasa banyak, tampilannya cantik, dan rasanya creamy.”</p><strong>Sari</strong><small>Pecinta buah segar</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lokasi">
+      <div class="wrap location-card">
+        <div class="location-copy">
+          <span class="eyebrow">Datang & ambil pesanan</span>
+          <h2>Pokat Kocok Pringsewu.</h2>
+          <p><strong>Alamat</strong><br>Jl. Jenderal Sudirman No. 88<br>Pringsewu Utara, Kab. Pringsewu<br>Lampung 35373</p>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&query=Jl.+Jenderal+Sudirman+No.+88+Pringsewu+Utara+Lampung+35373" target="_blank" rel="noopener noreferrer">Buka Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="location-map">
+          <iframe title="Peta Lokasi Pringsewu" loading="lazy" src="https://www.google.com/maps?q=Jl.+Jenderal+Sudirman+No.+88,+Pringsewu+Utara,+Kabupaten+Pringsewu,+Lampung+35373&output=embed"></iframe>
         </div>
       </div>
     </section>
@@ -362,14 +466,14 @@
   <footer>
     <div class="wrap">
       <div class="footer-main">
-        <div class="footer-brand"><a class="brand" href="#beranda"><span class="brand-mark">🍊</span> segar sari</a><p>Segarnya buah pilihan untuk menemani harimu. Dibuat dengan cinta, dinikmati bersama.</p></div>
-        <nav class="footer-links" aria-label="Tautan footer"><a href="#menu">Menu jus</a><a href="#tentang">Tentang kami</a><a href="#kontak">Hubungi kami</a><a href="#faq">FAQ</a><a href="https://wa.me/6281188827003" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></nav>
+        <div class="footer-brand"><a class="brand" href="#beranda"><span class="brand-mark">🥑</span> pokat kocok</a><p>Pokat kocok creamy dan segar untuk menemani harimu di Pringsewu.</p></div>
+        <nav class="footer-links" aria-label="Tautan footer"><a href="#menu">Menu pokat</a><a href="#tentang">Tentang kami</a><a href="#lokasi">Lokasi</a><a href="#kontak">Hubungi kami</a><a href="#faq">FAQ</a><a href="https://wa.me/6281188827003" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></nav>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> Segar Sari. Jus buah, mood baik.</span><span>Dibuat segar untuk harimu 🍃</span></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Pokat Kocok Pringsewu.</span><span>Creamy, segar, bikin mood 🍃</span></div>
     </div>
   </footer>
 
-  <a class="floating-wa" href="https://wa.me/6281188827003?text=Halo%20Segar%20Sari%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat Segar Sari di WhatsApp">☏</a>
+  <a class="floating-wa" href="https://wa.me/6281188827003?text=Halo%20Pokat%20Kocok%20Pringsewu%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat Pokat Kocok di WhatsApp">☏</a>
 
   <div class="overlay" id="cart-overlay"></div>
   <aside class="cart-panel" id="cart-panel" aria-label="Keranjang belanja" aria-hidden="true">
@@ -401,7 +505,7 @@
     let toastTimer;
 
     try {
-      const savedCart = JSON.parse(localStorage.getItem("segar-sari-cart") || "[]");
+      const savedCart = JSON.parse(localStorage.getItem("pokat-kocok-cart") || "[]");
       savedCart.forEach(([id, quantity]) => {
         if (products.some(product => product.id === id) && Number.isInteger(quantity) && quantity > 0) {
           cart.set(id, quantity);
@@ -409,13 +513,13 @@
       });
     } catch (_) {
       try {
-        localStorage.removeItem("segar-sari-cart");
+        localStorage.removeItem("pokat-kocok-cart");
       } catch (_) {}
     }
 
     function saveCart() {
       try {
-        localStorage.setItem("segar-sari-cart", JSON.stringify([...cart.entries()]));
+        localStorage.setItem("pokat-kocok-cart", JSON.stringify([...cart.entries()]));
       } catch (_) {
         // Local storage may be unavailable in private or restricted browser modes.
       }
@@ -525,14 +629,14 @@
         return `• ${product.name} x${quantity} — ${money(product.price * quantity)}`;
       });
       const total = [...cart.entries()].reduce((sum, [id, quantity]) => sum + products.find(item => item.id === id).price * quantity, 0);
-      const message = `Halo Segar Sari, saya mau pesan:\n${lines.join("\n")}\n\nTotal: ${money(total)}\nMohon info ongkir dan cara pembayarannya.`;
+      const message = `Halo Pokat Kocok Pringsewu, saya mau pesan:\n${lines.join("\n")}\n\nTotal: ${money(total)}\nMohon info ongkir dan cara pembayarannya.`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     });
 
     document.querySelector("#contact-form").addEventListener("submit", event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
-      const message = `Halo Segar Sari!\nNama: ${data.get("name")}\nNomor WhatsApp: ${data.get("phone")}\nPesan: ${data.get("message")}`;
+      const message = `Halo Pokat Kocok Pringsewu!\nNama: ${data.get("name")}\nNomor WhatsApp: ${data.get("phone")}\nPesan: ${data.get("message")}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
       event.currentTarget.reset();
     });
@@ -558,7 +662,7 @@
     renderProducts();
     renderCart();
 
-    const revealTargets = document.querySelectorAll(".section-heading, .trust-row, .story-grid, .contact-card, .faq-list, .footer-main");
+    const revealTargets = document.querySelectorAll(".section-heading, .trust-row, .stats-strip, .story-grid, .promo-grid, .steps-grid, .testimonials, .location-card, .contact-card, .faq-list, .footer-main");
     revealTargets.forEach(target => target.classList.add("reveal"));
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const revealObserver = new IntersectionObserver(entries => {
